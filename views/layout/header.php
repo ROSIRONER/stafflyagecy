@@ -6,7 +6,7 @@ $role = current_user_role();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($title ?? 'Job Platform') ?></title>
+    <title><?= e($title ?? 'STAFFLY - поиск работы') ?></title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="/public/style.css" rel="stylesheet">
 </head>
@@ -25,6 +25,9 @@ $role = current_user_role();
                     <li class="nav-item"><a class="nav-link" href="/logout.php">Выход</a></li>
                 <?php elseif ($role === 'employer'): ?>
                     <li class="nav-item"><a class="nav-link" href="/dashboard.php">Кабинет</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/logout.php">Выход</a></li>
+                <?php elseif ($role === 'admin'): ?>
+                    <li class="nav-item"><a class="nav-link" href="/admin.php">Админка</a></li>
                     <li class="nav-item"><a class="nav-link" href="/logout.php">Выход</a></li>
                 <?php endif; ?>
             </ul>
